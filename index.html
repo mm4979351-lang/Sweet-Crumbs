@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Crumbs | Premium Bakery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================== GLOBAL ================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:#fff7f1;
+  color:#4b2c20;
+}
+section{ padding:80px 60px; }
+
+/* ================== HEADER ================== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:#f8c2a5;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header h2{ font-weight:700; }
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#4b2c20;
+  font-weight:500;
+  position:relative;
+  transition:0.3s;
+}
+nav a::after{
+  content:''; position:absolute; width:0; height:2px; left:0; bottom:-4px; background:#c05a2b; transition:0.3s;
+}
+nav a:hover::after{ width:100%; }
+nav a:hover{ color:#8f3e1b; }
+
+/* ================== HERO ================== */
+.hero{
+  height:90vh;
+  background:linear-gradient(#fde0cf,#fff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h1{ font-size:55px; }
+.hero p{
+  margin:15px 0;
+  font-size:18px;
+}
+.hero button{
+  padding:15px 40px;
+  border:none;
+  border-radius:30px;
+  background:#c05a2b;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+.hero button:hover{ background:#8f3e1b; }
+
+.explore-btn{
+  padding:18px 45px;
+  font-size:18px;
+  font-weight:600;
+  border:none;
+  border-radius:30px;
+  background: linear-gradient(45deg, #c05a2b, #bb6438);
+  color:#fff;
+  cursor:pointer;
+  transition: 0.4s;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.explore-btn:hover{
+  background: linear-gradient(45deg, #bb6438, #c05a2b);
+  transform: scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+/* ================== PRODUCTS ================== */
+.products h2,
+.menu h2,
+.bestseller h2,
+.reviews h2,
+.info h2{
+  text-align:center;
+  margin-bottom:40px;
+  font-size:36px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.12);
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-12px) scale(1.03);
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+}
+.card h3{ margin:12px 0 5px; }
+.card p{ font-size:14px; color:#666; }
+.card button{
+  margin-top:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#c05a2b;
+  color:white;
+  cursor:pointer;
+}
+
+/* ================== MENU ================== */
+.menu{
+  background:#fff;
+}
+.menu-tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:40px;
+}
+.tab{
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:#f3b89b;
+  cursor:pointer;
+}
+.tab.active{
+  background:#c05a2b;
+  color:white;
+}
+.menu-grid{
+  display:none;
+  max-width:900px;
+  margin:auto;
+}
+.menu-grid.active{ display:block; }
+
+/* Menu Items Hover & Click */
+.menu-item{
+  background:#fff7f1;
+  padding:15px 25px;
+  margin:10px 0;
+  border-radius:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.menu-item:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ================== BEST SELLER ================== */
+.bestseller{
+  background:#fde0cf;
+}
+
+/* ================== REVIEWS ================== */
+.reviews .card{
+  font-size:14px;
+}
+
+/* ================== INFO ================== */
+.info{
+  text-align:center;
+  background:#f8c2a5;
+}
+
+/* ================== FOOTER ================== */
+footer{
+  background:#4b2c20;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ================== MODAL ================== */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:1000;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  overflow:auto;
+}
+.modal-content{
+  background:#fff;
+  margin:10% auto;
+  padding:20px;
+  border-radius:20px;
+  max-width:800px;
+  animation:fadeIn 0.3s;
+}
+.modal-body{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:20px;
+}
+.modal-body img{
+  width:300px;
+  border-radius:15px;
+  object-fit:cover;
+}
+.modal-text{
+  flex:1;
+}
+.modal-text h3{
+  font-size:28px;
+  margin-bottom:10px;
+}
+.modal-text p{
+  font-size:16px;
+  color:#4b2c20;
+}
+.close{
+  color:#c05a2b;
+  float:right;
+  font-size:28px;
+  cursor:pointer;
+  font-weight:bold;
+}
+@keyframes fadeIn{
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🍰 Sweet Crumbs</h2>
+  <nav>
+    <a href="baker.html">Home</a>
+    <a href="bakery.html">Menu</a>
+    <a href="review.html">Reviews</a>
+    <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Fresh • Sweet • Handmade</h1>
+    <p>Cakes • Donuts • Cookies • Pastries • Brownies • Biscuits</p>
+    <a href="bakery.html"><button>Order Now</button></a>
+  </div>
+</section>
+
+<section class="products">
+<h2>Popular Treats</h2>
+<div class="grid">
+  <div class="card"><img src="img/choclate cake.jpg"><h3>Chocolate Cake</h3><p>Rich layered cake</p><button>Add</button></div>
+  <div class="card"><img src="img/glazed donut.jpg"><h3>Glazed Donut</h3><p>Soft & sweet</p><button>Add</button></div>
+  <div class="card"><img src="img/choco chip.jpg"><h3>Cookies</h3><p>Crunchy & gooey</p><button>Add</button></div>
+</div>
+<div style="text-align:center; margin-top:40px;">
+  <button class="explore-btn" onclick="window.location.href='bakery.html'">
+    Explore Our Menu
+  </button>
+</div>
+</section>
+
+<section class="menu">
+<h2>Full Bakery Menu</h2>
+
+<div class="menu-tabs">
+  <button class="tab active" onclick="showMenu('cakes',this)">🎂 Cakes</button>
+  <button class="tab" onclick="showMenu('donuts',this)">🍩 Donuts</button>
+  <button class="tab" onclick="showMenu('cookies',this)">🍪 Cookies</button>
+  <button class="tab" onclick="showMenu('pastries',this)">🥐 Pastries</button>
+  <button class="tab" onclick="showMenu('brownies',this)">🍫 Brownies</button>
+  <button class="tab" onclick="showMenu('biscuits',this)">🍘 Biscuits</button>
+</div>
+
+<!-- Menu Grids with Modal Trigger -->
+<div class="menu-grid active" id="cakes">
+  <div class="menu-item" onclick="openModal('Chocolate Truffle Cake','Rich chocolate layered cake with ganache frosting.','img/choclate cake.jpg')">Chocolate Truffle Cake <span>$12</span></div>
+  <div class="menu-item" onclick="openModal('Red Velvet Cake','Soft and moist red velvet cake with cream cheese frosting.','img/red velvet cake.jpg')">Red Velvet Cake <span>$15</span></div>
+  <div class="menu-item" onclick="openModal('Black Forest Cake','Classic chocolate cake with cherries and whipped cream.','img/black forest.jpg')">Black Forest Cake <span>$14</span></div>
+  <div class="menu-item" onclick="openModal('Pineapple Cake','Fresh pineapple layered cake with sweet cream.','img/pineapple cake.jpg')">Pineapple Cake <span>$10</span></div>
+</div>
+
+<div class="menu-grid" id="donuts">
+  <div class="menu-item" onclick="openModal('Glazed Donut','Soft donut with sugar glaze.','img/glazed donut.jpg')">Glazed Donut <span>$3</span></div>
+  <div class="menu-item" onclick="openModal('Chocolate Donut','Chocolate coated donut, soft and sweet.','img/chocolate donut.jpg')">Chocolate Donut <span>$4</span></div>
+  <div class="menu-item" onclick="openModal('Strawberry Donut','Delicious strawberry glaze donut.','img/strawberry donut.jpg')">Strawberry Donut <span>$4</span></div>
+</div>
+
+<div class="menu-grid" id="cookies">
+  <div class="menu-item" onclick="openModal('Choco Chip Cookies','Crunchy cookies with chocolate chips.','img/choco chip.jpg')">Choco Chip Cookies <span>$5</span></div>
+  <div class="menu-item" onclick="openModal('Butter Cookies','Buttery and soft cookies.','img/butter cookies.jpg')">Butter Cookies <span>$4</span></div>
+  <div class="menu-item" onclick="openModal('Oat Cookies','Healthy oat cookies with honey.','img/oat cookies.jpg')">Oat Cookies <span>$4</span></div>
+</div>
+
+<div class="menu-grid" id="pastries">
+  <div class="menu-item" onclick="openModal('Fruit Pastry','Pastry filled with fresh fruits.','img/fruit pastry.jpg')">Fruit Pastry <span>$6</span></div>
+  <div class="menu-item" onclick="openModal('Chocolate Pastry','Rich chocolate pastry with cream.','img/chocolate pastry.jpg')">Chocolate Pastry <span>$6</span></div>
+  <div class="menu-item" onclick="openModal('Vanilla Pastry','Soft vanilla pastry with cream.','img/vanilla pastry.jpg')">Vanilla Pastry <span>$5</span></div>
+</div>
+
+<div class="menu-grid" id="brownies">
+  <div class="menu-item" onclick="openModal('Fudge Brownie','Soft fudge brownie with chocolate chips.','img/fudge brownie.jpg')">Fudge Brownie <span>$6</span></div>
+  <div class="menu-item" onclick="openModal('Walnut Brownie','Brownie with crunchy walnuts.','img/walnut brownie.jpg')">Walnut Brownie <span>$7</span></div>
+</div>
+
+<div class="menu-grid" id="biscuits">
+  <div class="menu-item" onclick="openModal('Tea Biscuits','Light biscuits perfect with tea.','img/tea biscuits.jpg')">Tea Biscuits <span>$3</span></div>
+  <div class="menu-item" onclick="openModal('Butter Biscuits','Buttery and crisp biscuits.','img/butter biscuits.jpg')">Butter Biscuits <span>$4</span></div>
+</div>
+
+<!-- Modal -->
+<div id="menuModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-body">
+      <img id="modalImage" src="" alt="Menu Item">
+      <div class="modal-text">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="bestseller">
+<h2>Best Sellers ⭐</h2>
+<div class="grid">
+  <div class="card">🍰 Chocolate Truffle Cake</div>
+  <div class="card">🍩 Chocolate Donut</div>
+  <div class="card">🍪 Choco Chip Cookies</div>
+</div>
+</section>
+
+<section class="reviews">
+<h2>Happy Customers</h2>
+<div class="grid">
+  <div class="card">“Best bakery in town! Super fresh.” ⭐⭐⭐⭐⭐</div>
+  <div class="card">“Cakes are beautiful & tasty.” ⭐⭐⭐⭐⭐</div>
+  <div class="card">“Perfect for every celebration.” ⭐⭐⭐⭐</div>
+</div>
+</section>
+
+<section class="info">
+<h2>Visit Us</h2>
+<p>📍 Main Market, Sweet City</p>
+<p>🕒 9 AM – 11 PM</p>
+<p>📞 +1 (415) 555‑2671</p>
+</section>
+
+<footer>
+<p>© 2026 Sweet Crumbs Bakery | Designed by Muzammil</p>
+</footer>
+
+<script>
+function showMenu(id,btn){
+  document.querySelectorAll('.menu-grid').forEach(m=>m.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* Modal JS */
+function openModal(title, description, img){
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalDescription').innerText = description;
+  document.getElementById('modalImage').src = img;
+  document.getElementById('menuModal').style.display = 'block';
+}
+function closeModal(){
+  document.getElementById('menuModal').style.display = 'none';
+}
+window.onclick = function(event){
+  if(event.target == document.getElementById('menuModal')){
+    closeModal();
+  }
+}
+</script>
+
+</body>
+</html>

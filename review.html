@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reviews | Sweet Crumbs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+body{
+  margin:0; padding:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(120deg,#fff7f1,#fde0cf);
+  color:#4b2c20;
+  overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0px 60px;
+  background:#f8c2a5;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+header h2{ font-weight:700; font-size:28px; }
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#4b2c20;
+  font-weight:500;
+  position:relative;
+  transition:0.3s;
+}
+nav a::after{
+  content:''; position:absolute; width:0; height:2px; left:0; bottom:-4px; background:#c05a2b; transition:0.3s;
+}
+nav a:hover::after{ width:100%; }
+nav a:hover{ color:#8f3e1b; }
+
+/* ===== PAGE HEADER ===== */
+.page-header{
+  text-align:center;
+  padding:80px 20px;
+  background: linear-gradient(to right,#fde0cf,#fff7f1);
+  animation: fadeIn 1s ease forwards;
+}
+.page-header h1{
+  font-size:50px; margin-bottom:10px; font-weight:700;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+.page-header p{ font-size:18px; color:#555; }
+
+/* ===== REVIEW GRID ===== */
+.review-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  padding:0 40px;
+  margin-bottom:60px;
+  animation: fadeIn 1s ease forwards;
+}
+.review-card{
+  background:#fff;
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  transition:0.5s;
+  transform-style: preserve-3d;
+  perspective:1000px;
+  position:relative;
+  opacity:0;
+  animation: slideUp 0.6s forwards;
+}
+.review-card:nth-child(1){ animation-delay: 0.1s; }
+.review-card:nth-child(2){ animation-delay: 0.3s; }
+.review-card:nth-child(3){ animation-delay: 0.5s; }
+.review-card:hover{
+  transform: translateY(-15px) rotateY(3deg);
+  box-shadow:0 30px 60px rgba(0,0,0,0.2);
+}
+.review-card h3{
+  margin-bottom:10px;
+  font-size:22px;
+  color:#c05a2b;
+}
+.review-card p{
+  font-size:15px; color:#555;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+.review-card .stars{
+  color:#f5b400;
+  font-size:20px;
+  margin-bottom:10px;
+  transition:0.3s;
+}
+.review-card .stars span:hover{
+  transform: scale(1.2);
+}
+
+/* ===== REVIEW FORM ===== */
+.review-form{
+  max-width:700px;
+  margin:0 auto 80px auto;
+  background:#fff;
+  padding:50px;
+  border-radius:25px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.15);
+  transition:0.4s;
+}
+.review-form:hover{
+  transform:translateY(-5px);
+}
+.review-form h2{
+  text-align:center;
+  margin-bottom:40px;
+  font-size:36px;
+  color:#c05a2b;
+}
+.input-group{
+  position:relative;
+  margin-bottom:25px;
+}
+.input-group input, .input-group textarea, .input-group select{
+  width:100%;
+  padding:18px;
+  border:2px solid #ccc;
+  border-radius:15px;
+  outline:none;
+  font-size:16px;
+  transition:0.4s;
+}
+.input-group input:focus, .input-group textarea:focus, .input-group select:focus{
+  border-color:#c05a2b;
+  box-shadow:0 0 15px rgba(192,90,43,0.3);
+}
+.input-group label{
+  position:absolute;
+  left:18px; top:18px;
+  color:#aaa; font-size:15px;
+  pointer-events:none; transition:0.3s;
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:not([value=""])+label{
+  top:-10px;
+  left:15px;
+  color:#c05a2b;
+  font-size:13px;
+  font-weight:500;
+  background:#fff;
+  padding:0 4px;
+}
+button{
+  width:100%; padding:18px;
+  border:none; border-radius:25px;
+  background:#c05a2b; color:#fff; font-size:18px;
+  cursor:pointer; transition:0.4s;
+}
+button:hover{ background:#8f3e1b; transform: scale(1.02);}
+.error{ color:red; font-size:14px; margin-top:5px; }
+.success{ color:green; text-align:center; margin-bottom:15px; font-weight:bold; }
+/* ================== FOOTER ================== */
+footer{
+  background:#4b2c20;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp{
+  0%{ opacity:0; transform: translateY(20px); }
+  100%{ opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn{
+  from{ opacity:0; }
+  to{ opacity:1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  header{ padding:20px 30px; }
+  .review-grid{ padding:0 20px; }
+  .page-header h1{ font-size:36px; }
+  .review-form{ padding:30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🍰 Sweet Crumbs</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="bakery.html">Menu</a>
+    <a href="review.html">Reviews</a>
+    <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>Customer Reviews</h1>
+  <p>See what our happy customers are saying about Sweet Crumbs Bakery!</p>
+</section>
+
+<section class="review-grid" id="reviewGrid">
+  <div class="review-card">
+    <h3>Emily R.</h3>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p>“The chocolate cake was heavenly and fresh. Best bakery in town!”</p>
+  </div>
+  <div class="review-card">
+    <h3>John S.</h3>
+    <div class="stars">⭐⭐⭐⭐⭐</div>
+    <p>“Amazing donuts and super friendly service. Highly recommend!”</p>
+  </div>
+  <div class="review-card">
+    <h3>Sarah L.</h3>
+    <div class="stars">⭐⭐⭐⭐</div>
+    <p>“Beautifully decorated cakes, perfect for my daughter’s birthday.”</p>
+  </div>
+</section>
+
+<section class="review-form">
+  <h2>Submit Your Review</h2>
+  <div id="formMessage" class="success"></div>
+  <form id="reviewForm" onsubmit="return validateReview()">
+    <div class="input-group">
+      <input type="text" id="name" placeholder=" " required>
+      <label for="name">Your Name</label>
+      <div id="nameError" class="error"></div>
+    </div>
+    <div class="input-group">
+      <input type="email" id="email" placeholder=" " required>
+      <label for="email">Email</label>
+      <div id="emailError" class="error"></div>
+    </div>
+    <div class="input-group">
+      <select id="rating" required>
+        <option value="" disabled selected>Select Rating</option>
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+      </select>
+      <label for="rating">Rating</label>
+      <div id="ratingError" class="error"></div>
+    </div>
+    <div class="input-group">
+      <textarea id="message" placeholder=" " required></textarea>
+      <label for="message">Your Review</label>
+      <div id="messageError" class="error"></div>
+    </div>
+    <button type="submit">Submit Review</button>
+  </form>
+</section>
+<footer>
+<p>© 2026 Sweet Crumbs Bakery | Designed by Muzammil</p>
+</footer>
+<script>
+function validateReview(){
+  let valid = true;
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const rating = document.getElementById('rating').value;
+  const message = document.getElementById('message').value.trim();
+
+  document.getElementById('nameError').innerText='';
+  document.getElementById('emailError').innerText='';
+  document.getElementById('ratingError').innerText='';
+  document.getElementById('messageError').innerText='';
+  document.getElementById('formMessage').innerText='';
+
+  const namePattern = /^[A-Za-z\s]{3,}$/;
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+
+  if(name===''){ document.getElementById('nameError').innerText='Name is required'; valid=false; }
+  else if(!namePattern.test(name)){ document.getElementById('nameError').innerText='Name must be letters only, min 3 chars'; valid=false; }
+
+  if(email===''){ document.getElementById('emailError').innerText='Email is required'; valid=false; }
+  else if(!emailPattern.test(email)){ document.getElementById('emailError').innerText='Enter valid email'; valid=false; }
+
+  if(rating===''){ document.getElementById('ratingError').innerText='Rating is required'; valid=false; }
+
+  if(message===''){ document.getElementById('messageError').innerText='Review message is required'; valid=false; }
+  else if(message.length<10){ document.getElementById('messageError').innerText='Message must be at least 10 characters'; valid=false; }
+
+  if(valid){
+    document.getElementById('formMessage').innerText='✅ Your review has been submitted!';
+    const reviewGrid = document.getElementById('reviewGrid');
+    const div = document.createElement('div');
+    div.className='review-card';
+    div.style.opacity='0';
+    div.innerHTML=`<h3>${name}</h3><div class="stars">${'⭐'.repeat(rating)}</div><p>“${message}”</p>`;
+    reviewGrid.prepend(div);
+    setTimeout(()=>{ div.style.transition='opacity 0.6s'; div.style.opacity='1'; },50);
+    document.getElementById('reviewForm').reset();
+    return false;
+  }
+  return false;
+}
+</script>
+
+</body>
+</html>

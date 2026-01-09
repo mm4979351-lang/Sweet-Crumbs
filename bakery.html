@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Crumbs Bakery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:#fff3ee;color:#4b2c20}
+
+/* HEADER */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 50px;background:#f8c2a5;
+  position:sticky;top:0;z-index:100;
+}
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#4b2c20;
+  font-weight:500;
+  position:relative;
+  transition:0.3s;
+}
+nav a::after{
+  content:''; position:absolute; width:0; height:2px; left:0; bottom:-4px; background:#c05a2b; transition:0.3s;
+}
+nav a:hover::after{ width:100%; }
+nav a:hover{ color:#8f3e1b; }
+.cart-icon{cursor:pointer;font-weight:600}
+
+/* HERO */
+.hero{
+  height:60vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  background:linear-gradient(#fde0cf,#fff);
+}
+.hero h1{font-size:48px;margin-bottom:15px;}
+.hero button{
+  padding:14px 40px;border:none;border-radius:30px;
+  background:#c05a2b;color:#fff;font-size:16px;cursor:pointer;
+}
+
+/* MENU */
+.menu-page{padding:60px 40px;text-align:center;}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;margin-top:30px;
+}
+.menu-card{
+  background:#fff;padding:15px;border-radius:20px;
+  box-shadow:0 12px 25px rgba(0,0,0,.12);
+  transition:.3s;cursor:pointer;
+}
+.menu-card:hover{transform:translateY(-8px);}
+.menu-card img{
+  width:100%;height:180px;object-fit:cover;border-radius:15px;
+}
+.menu-card h3{margin:10px 0;color:#c05a2b;}
+.menu-card span{font-weight:600;}
+.menu-card button{
+  margin-top:10px;padding:8px 20px;border:none;
+  border-radius:20px;background:#c05a2b;color:#fff;cursor:pointer;
+}
+
+/* PRODUCT MODAL */
+#productModal{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;justify-content:center;align-items:center;z-index:400;
+}
+#productModal.active{display:flex}
+.product-box{
+  background:#fff;width:360px;padding:20px;border-radius:20px;
+  animation:pop .3s ease;
+}
+.product-box img{
+  width:100%;height:220px;object-fit:cover;border-radius:15px;
+}
+.product-box h3{margin:12px 0;color:#c05a2b}
+.qty{
+  display:flex;justify-content:center;align-items:center;gap:10px;margin:15px 0;
+}
+.qty button{
+  width:32px;height:32px;border:none;border-radius:50%;
+  background:#c05a2b;color:#fff;font-size:18px;cursor:pointer;
+}
+.qty span{font-weight:600;font-size:18px}
+.add-btn{
+  width:100%;padding:12px;border:none;
+  background:#27ae60;color:#fff;border-radius:30px;font-size:16px;
+}
+
+/* CART */
+#cartPopup{
+  position:fixed;top:0;right:-420px;width:380px;height:100%;
+  background:#fff;box-shadow:-8px 0 25px rgba(0,0,0,.25);
+  transition:.35s;z-index:500;display:flex;flex-direction:column;
+}
+#cartPopup.active{right:0;}
+#cartPopup h2{
+  padding:18px;background:#c05a2b;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.close-btn{
+  background:#fff;color:#c05a2b;border:none;
+  border-radius:50%;width:28px;height:28px;cursor:pointer;
+}
+#cartItems{flex:1;padding:15px;overflow-y:auto}
+.cart-item{
+  display:flex;gap:10px;background:#fff7f1;
+  border-radius:15px;padding:10px;margin-bottom:12px;
+}
+.cart-item img{
+  width:70px;height:70px;border-radius:10px;object-fit:cover;
+}
+.cart-info{flex:1}
+.cart-info b{color:#c05a2b}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;margin-top:6px;
+}
+.qty-control{
+  display:flex;align-items:center;gap:6px;
+}
+.qty-control button{
+  width:26px;height:26px;border:none;border-radius:50%;
+  background:#c05a2b;color:#fff;cursor:pointer;
+}
+.qty-control input{
+  width:40px;text-align:center;border:1px solid #ccc;border-radius:6px;
+}
+.remove-btn{
+  background:#e74c3c;color:#fff;border:none;
+  border-radius:50%;width:26px;height:26px;cursor:pointer;
+}
+
+/* FOOTER CART */
+.cart-footer{
+  padding:15px;border-top:1px solid #eee;
+}
+.order-btn{
+  width:100%;padding:14px;border:none;
+  background:#27ae60;color:#fff;border-radius:30px;
+  font-size:16px;cursor:pointer;
+}
+
+/* THANK YOU */
+#thankYouModal{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;justify-content:center;align-items:center;z-index:600;
+}
+#thankYouModal.active{display:flex}
+.modal-content{
+  background:#fff;padding:35px;border-radius:20px;text-align:center;
+  animation:pop .3s ease;
+}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+footer{background:#4b2c20;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🍰 Sweet Crumbs</h2>
+  <nav>
+   <a href="index.html">Home</a>
+    <a href="bakery.html">Menu</a>
+    <a href="review.html">Reviews</a>
+    <a href="contacts.html">Contact</a>
+    <span class="cart-icon" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</span>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Delicious Treats Just For You!</h1>
+  <button onclick="location.href='#menu'">View Menu</button>
+</section>
+
+<section class="menu-page" id="menu">
+<h2>Our Bakery Menu</h2>
+<div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal">
+  <div class="product-box">
+    <img id="pImg">
+    <h3 id="pName"></h3>
+    <p><b>$<span id="pPrice"></span></b></p>
+    <div class="qty">
+      <button onclick="changeModalQty(-1)">−</button>
+      <span id="modalQty">1</span>
+      <button onclick="changeModalQty(1)">+</button>
+    </div>
+    <button class="add-btn" onclick="addFromModal()">Add to Cart</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="cartPopup">
+  <h2>Your Cart <button class="close-btn" onclick="toggleCart()">×</button></h2>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <p><b>Total: $<span id="cartTotal">0</span></b></p>
+    <button class="order-btn" onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<!-- THANK YOU -->
+<div id="thankYouModal">
+  <div class="modal-content">
+    <h2>Thank You 🎉</h2>
+    <p>Your order has been placed successfully.</p><br>
+    <button class="order-btn" onclick="closeThankYou()">Close</button>
+  </div>
+</div>
+
+<footer><p>© 2026 Sweet Crumbs Bakery | Designed by Muzammil</p></footer>
+
+<script>
+const menuItems = [
+
+  // ===== Cakes (12) =====
+  {name:"Chocolate Cake", price:12, image:"img/choclate cake.jpg"},
+  {name:"Red Velvet Cake", price:15, image:"img/red velvet.jpg"},
+  {name:"Black Forest Cake", price:14, image:"img/black forest.jpg"},
+  {name:"Pineapple Cake", price:10, image:"img/pineapple cake.jpg"},
+  {name:"Vanilla Cake", price:9, image:"img/vanilla cake.jpg"},
+  {name:"Strawberry Cake", price:11, image:"img/strawberry cake.jpg"},
+  {name:"Coffee Cake", price:12, image:"img/coffee cake.jpg"},
+  {name:"Butterscotch Cake", price:13, image:"img/butter scotch.jpg"},
+  {name:"Carrot Cake", price:12, image:"img/carot cake.jpg"},
+  {name:"Lemon Cake", price:10, image:"img/lemon cake.jpg"},
+  {name:"Mocha Cake", price:14, image:"img/moctha cake.jpg"},
+  {name:"Oreo Cake", price:15, image:"img/oreo cake.jpg"},
+
+  // ===== Donuts (12) =====
+  {name:"Glazed Donut", price:3, image:"img/glazed donut.jpg"},
+  {name:"Chocolate Donut", price:4, image:"img/chocolate donut.jpg"},
+  {name:"Strawberry Donut", price:4, image:"img/strawberry donut.jpg"},
+  {name:"Nutella Donut", price:5, image:"img/neutella donut.jpg"},
+  {name:"Vanilla Donut", price:3, image:"img/vanilla donut.jpg"},
+  {name:"Caramel Donut", price:4, image:"img/caramel cake.jpg"},
+  {name:"Blueberry Donut", price:5, image:"img/blueberry donut.jpg"},
+  {name:"Maple Donut", price:4, image:"img/maple donut.jpg"},
+  {name:"Cinnamon Donut", price:4, image:"img/cinnamon donut.jpg"},
+  {name:"Honey Donut", price:3, image:"img/honey donut.jpg"},
+  {name:"Almond Donut", price:5, image:"img/almond donut.jpg"},
+  {name:"Pecan Donut", price:5, image:"img/pecan donut.jpg"},
+
+  // ===== Cookies (12) =====
+  {name:"Choco Chip Cookies", price:5, image:"img/choco chip.jpg"},
+  {name:"Butter Cookies", price:4, image:"img/butter cookie.jpg"},
+  {name:"Oat Cookies", price:4, image:"img/oat cookie.jpg"},
+  {name:"Almond Cookies", price:5, image:"img/almond cookie.jpg"},
+  {name:"Peanut Butter Cookies", price:5, image:"img/peanut butter.jpg"},
+  {name:"Double Choco Cookies", price:6, image:"img/double chocolate.jpg"},
+  {name:"Cranberry Cookies", price:5, image:"img/ciran berry cookie.jpg"},
+  {name:"Macadamia Cookies", price:6, image:"img/macadmia cookie.jpg"},
+  {name:"Coconut Cookies", price:5, image:"img/coconut cookie.jpg"},
+  {name:"Sugar Cookies", price:4, image:"img/sugar cookie.jpg"},
+  {name:"White Choco Cookies", price:6, image:"img/white cookie.jpg"},
+  {name:"Hazelnut Cookies", price:6, image:"img/nut cookie.jpg"},
+
+  // ===== Brownies (5) =====
+  {name:"Fudge Brownie", price:6, image:"img/fudege brownie.jpg"},
+  {name:"Walnut Brownie", price:7, image:"img/walnut brownie.jpg"},
+  {name:"Oreo Brownie", price:7, image:"img/oreo brownie.jpg"},
+  {name:"Peanut Brownie", price:7, image:"img/peanut.jpg"},
+  {name:"Mint Brownie", price:7, image:"img/mint brownie.jpg"},
+
+  // ===== Pastries (8) =====
+  {name:"Chocolate Pastry", price:6, image:"img/chocolate pastry.jpg"},
+  {name:"Fruit Pastry", price:6, image:"img/fruit pastry.jpg"},
+  {name:"Vanilla Pastry", price:5, image:"img/vanilla pastry.jpg"},
+  {name:"Almond Pastry", price:6, image:"img/almond pastry.jpg"},
+  {name:"Strawberry Pastry", price:6, image:"img/straberry pastry.jpg"},
+  {name:"Blueberry Pastry", price:7, image:"img/blueberry pastry.jpg"},
+  {name:"Caramel Pastry", price:6, image:"img/caramel pastry.jpg"},
+  {name:"Coffee Pastry", price:6, image:"img/coffee pastry.jpg"}
+
+];
+
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let currentItem=null,modalQty=1;
+
+/* LOAD MENU */
+const grid=document.getElementById("menuGrid");
+menuItems.forEach(i=>{
+  grid.innerHTML+=`
+  <div class="menu-card" onclick="openProduct('${i.name}',${i.price},'${i.image}')">
+    <img src="${i.image}">
+    <h3>${i.name}</h3>
+    <span>$${i.price}</span><br>
+    <button onclick="event.stopPropagation();addToCart('${i.name}',${i.price},'${i.image}')">Add</button>
+  </div>`;
+});
+
+/* PRODUCT MODAL */
+function openProduct(n,p,img){
+  currentItem={name:n,price:p,image:img};
+  modalQty=1;
+  pImg.src=img;pName.innerText=n;pPrice.innerText=p;
+  modalQtyEl.innerText=modalQty;
+  productModal.classList.add("active");
+}
+const modalQtyEl=document.getElementById("modalQty");
+function changeModalQty(v){
+  modalQty=Math.max(1,modalQty+v);
+  modalQtyEl.innerText=modalQty;
+}
+function addFromModal(){
+  for(let i=0;i<modalQty;i++){
+    addToCart(currentItem.name,currentItem.price,currentItem.image,false);
+  }
+  productModal.classList.remove("active");
+}
+
+/* CART */
+function addToCart(n,p,img,open=true){
+  let f=cart.find(i=>i.name===n);
+  f?f.qty++:cart.push({name:n,price:p,image:img,qty:1});
+  updateCart();
+  if(open)toggleCart();
+}
+function toggleCart(){cartPopup.classList.toggle("active");}
+function updateCart(){
+  cartCount.innerText=cart.reduce((s,i)=>s+i.qty,0);
+  cartItems.innerHTML="";let t=0;
+  cart.forEach((i,idx)=>{
+    t+=i.price*i.qty;
+    cartItems.innerHTML+=`
+    <div class="cart-item">
+      <img src="${i.image}">
+      <div class="cart-info">
+        <b>${i.name}</b>
+        <div class="cart-row">
+          <div class="qty-control">
+            <button onclick="changeQty(${idx},-1)">-</button>
+            <input value="${i.qty}" onchange="setQty(${idx},this.value)">
+            <button onclick="changeQty(${idx},1)">+</button>
+          </div>
+          <span>$${(i.price*i.qty).toFixed(2)}</span>
+          <button class="remove-btn" onclick="removeItem(${idx})">×</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  cartTotal.innerText=t.toFixed(2);
+  localStorage.setItem("cart",JSON.stringify(cart));
+}
+function changeQty(i,d){cart[i].qty=Math.max(1,cart[i].qty+d);updateCart();}
+function setQty(i,v){cart[i].qty=Math.max(1,parseInt(v)||1);updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+
+function placeOrder(){
+  if(!cart.length)return alert("Cart is empty");
+  cart=[];updateCart();toggleCart();
+  thankYouModal.classList.add("active");
+}
+function closeThankYou(){thankYouModal.classList.remove("active");}
+
+updateCart();
+</script>
+
+</body>
+</html>
